@@ -11,7 +11,9 @@
 > (`keyboard-shortcuts`) documents an approach that is known not to work — see
 > [Known-broken](#known-broken). Not yet published to the plugin marketplace.
 
-Claude Code plugin for **runtime operation of a KDE Plasma (Wayland) desktop**.
+Claude Code plugin for **runtime operation of a KDE Plasma (Wayland) desktop**, plus an
+**agent workspace**: a virtual desktop (or headless sandbox KWin) of Claude's own, where it
+launches and tests GUI apps without taking over your screen.
 
 ## The idea: distro plugin × desktop-environment plugin
 
@@ -70,6 +72,35 @@ Present today. Maturity is honest, not aspirational.
 "Unverified" means the commands are drawn from KDE documentation and D-Bus
 introspection but have not been exercised end-to-end on a live session. Verifying
 them is the main body of remaining work.
+
+### Agent workspace
+
+Folded in from `Claude-KDE-Agent-Workspace-Plugin` on 2026-12-06. Verified live
+2026-10-19 (desktops, launch, AT-SPI, capture, output move) and 2026-10-25 (sandbox);
+the Plasma ≥ 6.7 per-output binding is built from KWin source and not yet run.
+
+| Skill | What it does |
+| --- | --- |
+| `list-workspaces` | Your virtual desktops, outputs, which desktop is the agent's, and whether your Plasma supports per-output desktops |
+| `create-agent-workspace` | Create (or adopt) a desktop called **Claude** or **AI Agents**; rename or remove it |
+| `test-app-in-agent-workspace` | Launch a GUI or terminal app on the agent desktop, drive it through AT-SPI, screenshot it, read its logs |
+| `bind-agent-workspace-to-output` | Put the agent desktop on its own monitor (per-output desktops on Plasma ≥ 6.7, dedicated-output fallback before) |
+| `use-sandbox` | Test in a **headless sandbox KWin** (private D-Bus and runtime dir): nothing appears on your screen or takes focus |
+| `complementary-plugins` | List and install plugins that complement this one (`agent-browsers`) |
+
+All of them call `scripts/kagent.py` (JSON output; needs `/usr/bin/python3` with
+`python3-dbus`, `python3-gi`, `gir1.2-atspi-2.0`). Hidden windows stop repainting on
+Wayland, so state checks read the accessibility tree and screenshots peek only when the
+pixels matter. Mechanisms, error strings and dates:
+[`reference/agent-workspace-findings.md`](reference/agent-workspace-findings.md).
+
+What it writes: `~/.config/kde-agent-workspace/config.json` (agent desktop and output);
+after `setup-capture`, a private interpreter copy in `~/.local/share/kde-agent-workspace/bin/`
+and `~/.local/share/applications/kagent-capture.desktop` (`remove-capture` deletes both);
+with `bind-output --enable-per-output`, `kwinrc [Windows] PerOutputVirtualDesktops=true`;
+app logs and sandbox state in `~/.cache/kde-agent-workspace/`; sandbox runtime dir
+`$XDG_RUNTIME_DIR/kagent-sandbox-<name>/`. These paths keep the old plugin's name on
+purpose, so existing state carries over.
 
 ## Roadmap — target operations
 
@@ -159,16 +190,16 @@ Runtime *operation* of an installed Plasma desktop. Explicitly out of scope:
 
 - Anything below the DE — packages, services, kernel, filesystem → the distro-layer
   plugins listed above.
-- GUI automation (clicking things, screenshots, accessibility tree). If you need
-  that, [`kwin-mcp`](https://github.com/isac322/kwin-mcp) is an MCP server that
-  drives a Plasma 6 Wayland session via KWin's EIS interface. It is complementary,
-  not overlapping: it operates the desktop *through the UI*, this plugin operates it
-  *through configuration and D-Bus*.
+- General GUI automation of the user's own desktop. The agent-workspace skills drive
+  apps on the *agent's* desktop through AT-SPI and KWin capture only. For driving a
+  whole session through the UI, [`kwin-mcp`](https://github.com/isac322/kwin-mcp) is an
+  MCP server that uses KWin's EIS interface; it is complementary.
 
 ## License
 
 MIT — see [LICENSE](LICENSE).
 
-## Folded in
+## History
 
-- `kde-plasmoid-dev`, retired 2026-11-05: skills kde-plasmoid-dev, build-plasmoid-file, install-kde-dev-tools, mirror-to-opencode.
+- 2026-11-05: folded in `kde-plasmoid-dev` (retired): skills kde-plasmoid-dev, build-plasmoid-file, install-kde-dev-tools, mirror-to-opencode.
+- 2026-12-06: folded in `kde-agent-workspace` (repo `danielrosehill/Claude-KDE-Agent-Workspace-Plugin`, at `efed63dc9dfea1f5cfa4eb67b540e2540d60ff35`, v0.6.0): skills list-workspaces, create-agent-workspace, test-app-in-agent-workspace, bind-agent-workspace-to-output, use-sandbox, complementary-plugins; `scripts/kagent.py`; `reference/findings.md` → `reference/agent-workspace-findings.md`. Its README, LICENSE, `.gitignore` and `plugin.json` are under [`earlier/Claude-KDE-Agent-Workspace-Plugin/`](earlier/Claude-KDE-Agent-Workspace-Plugin/) (see `earlier/.manifest`). Version 0.3.1 → 0.4.0.

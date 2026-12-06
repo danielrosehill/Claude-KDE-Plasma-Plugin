@@ -43,7 +43,7 @@ Per-output desktops (independent desktop per monitor) arrived in Plasma 6.7. The
 opt-in: `kwinrc` `[Windows]` `PerOutputVirtualDesktops=true`. On 6.7+ the `current`
 property reports the desktop of the *active* output. To make Claude work on a dedicated
 desktop/monitor, see the
-[`kde-agent-workspace`](https://github.com/danielrosehill/Claude-KDE-Agent-Workspace-Plugin) plugin.
+`create-agent-workspace` and `bind-agent-workspace-to-output` skills in this plugin.
 
 ## Activities
 

@@ -1,12 +1,25 @@
 {
   "name": "kde-plasma",
-  "version": "0.3.1",
-  "description": "WORK IN PROGRESS — KDE Plasma (Wayland) runtime utilities. The desktop-environment half of a distro × DE pairing: KWin scripting, plasmoid management, panel layout, virtual desktops & activities, KGlobalAccel shortcuts, theme/look-and-feel switching, KDE Connect, Klipper, Baloo, kwriteconfig, qdbus introspection. Pairs with a distro-layer plugin (packages, services, logs) rather than duplicating it. Most skills are unverified against a live session; global-shortcut writes are known not to apply on Plasma 6 Wayland.",
+  "version": "0.4.0",
+  "description": "WORK IN PROGRESS — KDE Plasma (Wayland) runtime utilities plus an agent workspace: operate the desktop (KWin scripting, plasmoids, panels, virtual desktops & activities, shortcuts, themes, KDE Connect, Klipper, Baloo, KWallet, kwriteconfig, qdbus) and give Claude its own virtual desktop or headless sandbox KWin to launch and test GUI apps without taking over the user's screen. Pairs with a distro-layer plugin. Many runtime skills are unverified; global-shortcut writes are known not to apply on Plasma 6 Wayland.",
   "author": {
     "name": "Daniel Rosehill",
     "url": "https://github.com/danielrosehill"
   },
   "repository": "https://github.com/danielrosehill/Claude-KDE-Plasma-Plugin",
   "license": "MIT",
-  "keywords": ["kde", "plasma", "kwin", "wayland", "linux", "desktop"]
+  "keywords": [
+    "agent-workspace",
+    "at-spi",
+    "desktop",
+    "gui-testing",
+    "headless",
+    "kde",
+    "kwin",
+    "linux",
+    "plasma",
+    "sandbox",
+    "virtual-desktops",
+    "wayland"
+  ]
 }
