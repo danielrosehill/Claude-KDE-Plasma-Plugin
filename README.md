@@ -31,8 +31,8 @@ paired with whichever distro plugin matches the machine.
   distro layer          ×          DE layer          =   the machine
   ────────────────                 ────────              ───────────
   ubuntu-admin                     kde-plasma           Ubuntu + Plasma 6
-  linux-debugging                  (this plugin)
-  linux-system-optimisation        …a gnome-shell        Fedora + GNOME
+  linux-system-optimisation        (this plugin)
+                                   …a gnome-shell        Fedora + GNOME
                                      equivalent
 ```
 
@@ -41,8 +41,7 @@ Companion plugins in the same marketplace that sit on the distro side:
 | Plugin | Layer | Covers |
 | --- | --- | --- |
 | `ubuntu-admin` | distro | Machine profiling, packages, config application, hardware, services |
-| `linux-debugging` | distro | journald, boot logs, kdump, crash/freeze analysis |
-| `linux-system-optimisation` | distro | CPU/GPU/disk benchmarks, governors, sysctl, disk usage |
+| `linux-system-optimisation` | distro | CPU/GPU/disk benchmarks, governors, sysctl, disk usage; journald, boot logs, kdump, crash/freeze analysis; .deb packaging |
 | **`kde-plasma`** | **DE** | **This plugin — operating the Plasma desktop you already have, and building widgets for it** |
 
 Building widgets lives here too: the `kde-plasmoid-dev` skill *makes* widgets, the
